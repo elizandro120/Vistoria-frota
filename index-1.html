@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174a73"><title>Vistoria da Frota</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">VF</span><div><strong>Vistoria da Frota</strong><small>Inspeção e registro de avarias</small></div></div><nav><button class="tab active" data-tab="new">Nova vistoria</button><button class="tab" data-tab="history">Histórico</button><button class="tab" data-tab="fleet">Cadastro da frota</button></nav></header>
+<main>
+<section id="new" class="view active">
+<div class="page-title"><div><h1>Nova vistoria</h1><p>Siga as quatro etapas para concluir a inspeção do veículo.</p></div><span class="version">VERSÃO 0.7</span></div>
+<div class="wizard-progress" aria-label="Etapas da vistoria">
+  <div class="wizard-progress-item active" data-progress="1"><span>1</span><small>Placa</small></div>
+  <i></i><div class="wizard-progress-item" data-progress="2"><span>2</span><small>Veículo</small></div>
+  <i></i><div class="wizard-progress-item" data-progress="3"><span>3</span><small>Fotos</small></div>
+  <i></i><div class="wizard-progress-item" data-progress="4"><span>4</span><small>Avarias</small></div>
+</div>
+<div class="layout">
+<div class="main-column">
+  <section class="wizard-screen active" data-step="1">
+    <article class="panel"><div class="step-kicker">ETAPA 1 DE 4</div><h2>Identificação pela placa</h2><p>Fotografe a placa para tentar identificá-la automaticamente ou informe o número manualmente.</p>
+      <label>Funcionário responsável<input id="employee" placeholder="Nome do funcionário" autocomplete="name"></label>
+      <label>Unidade / filial<input id="unit" placeholder="Unidade / filial"></label>
+      <div class="plate-row"><label>Placa do veículo<input id="plate" placeholder="ABC1D23" maxlength="8" autocapitalize="characters"></label><button id="ocrBtn" class="secondary" type="button">📷 Fotografar placa</button><button id="lookupBtn" class="secondary" type="button">Consultar</button></div>
+      <input id="plateCameraInput" class="file-picker-hidden" type="file" accept="image/*" capture="environment" aria-label="Fotografar placa">
+      <p id="plateStatus" class="hint">Fotografe a placa ou digite para consultar o cadastro.</p>
+    </article>
+    <div class="wizard-actions"><span></span><button id="step1Next" class="primary large">Próxima etapa →</button></div>
+  </section>
+  <section class="wizard-screen" data-step="2">
+    <article class="panel"><div class="step-kicker">ETAPA 2 DE 4</div><h2>Confirmação dos dados do veículo</h2><p>Confira as informações localizadas no cadastro. Se necessário, corrija ou complete os campos.</p>
+      <div class="vehicle-identification"><span>PLACA IDENTIFICADA</span><strong id="confirmedPlate">—</strong></div>
+      <div class="grid two"><label>Tipo de veículo<select id="vehicleType"><option>Carro/Utilitário</option><option>Caminhão</option><option>Cavalo mecânico</option><option>Carreta/Implemento</option></select></label><label>Marca<input id="brand" placeholder="Marca"></label></div>
+      <div class="grid two"><label>Modelo<input id="model" placeholder="Modelo"></label><label>Ano/modelo<input id="year" placeholder="Ex.: 2026"></label></div>
+      <div class="grid two"><label>Número da frota<input id="fleetNumber" placeholder="Número"></label><label>Quilometragem / hodômetro (km)<input id="odometer" inputmode="numeric" placeholder="Ex.: 125000"></label></div>
+    </article>
+    <div class="wizard-actions"><button class="secondary wizard-back" data-back="1">← Voltar</button><button id="step2Next" class="primary large">Próxima etapa →</button></div>
+  </section>
+  <section class="wizard-screen" data-step="3">
+    <article class="panel"><div class="step-kicker">ETAPA 3 DE 4</div><div class="section-heading"><div><h2>Fotografias obrigatórias</h2><p>Capture as quatro imagens solicitadas para documentar o estado do veículo.</p></div><span id="photoCount" class="counter">0 de 4</span></div><div id="requiredPhotos" class="photo-grid"></div>
+    </article>
+    <div class="wizard-actions"><button class="secondary wizard-back" data-back="2">← Voltar</button><button id="step3Next" class="primary large">Próxima etapa →</button></div>
+  </section>
+  <section class="wizard-screen" data-step="4">
+    <article class="panel"><div class="step-kicker">ETAPA 4 DE 4</div><div class="section-heading"><div><h2>Áreas do veículo e registro de danos</h2><p>Selecione a peça ou área afetada e descreva cada avaria. Se não houver danos, prossiga para finalizar.</p></div><button id="addDamage" class="primary">＋ Adicionar avaria</button></div><div id="damageList" class="damage-list"><p class="empty">Nenhuma avaria registrada.</p></div></article>
+    <article class="panel final-summary"><h2>Conferência final</h2><p id="finalVehicleSummary">Veículo ainda não identificado.</p><p id="finalPhotoSummary">Fotografias: 0 de 4</p><p id="finalDamageSummary">Avarias registradas: 0</p></article>
+    <div class="wizard-actions"><button class="secondary wizard-back" data-back="3">← Voltar</button><button id="saveInspection" class="primary large">Validar e salvar vistoria</button></div><p id="saveStatus" class="hint"></p>
+  </section>
+</div>
+<aside class="side-column"><article class="panel summary"><h2>Resumo</h2><div class="summary-number" id="fleetCount">0</div><p>veículos cadastrados neste navegador</p><hr><div class="summary-number" id="historyCount">0</div><p>vistorias salvas neste navegador</p><p class="notice">Os dados desta versão ficam armazenados neste dispositivo/navegador. Ainda não há sincronização entre aparelhos.</p></article></aside>
+</div>
+</section>
+<section id="history" class="view"><div class="page-title"><div><h1>Histórico de vistorias</h1><p>Consulte os registros salvos neste navegador.</p></div></div><article class="panel"><div class="toolbar"><input id="historySearch" placeholder="Buscar por placa, funcionário ou unidade"><button id="refreshHistory" class="secondary">Atualizar</button></div><div id="historyList"></div></article></section>
+<section id="fleet" class="view"><div class="page-title"><div><h1>Cadastro da frota</h1><p>Importe a planilha Excel utilizada pela empresa.</p></div></div><article class="panel"><h2>Importar cadastro Excel</h2><p>Preferencialmente utilize a aba <b>Veiculos</b> e a coluna obrigatória <b>Placa</b>. Também são reconhecidas Marca, Modelo, Ano_Modelo, Tipo_Veiculo, Unidade e Numero_Frota.</p><div class="toolbar"><input type="file" id="excelFile" accept=".xlsx,.xls"><button id="importExcel" class="primary">Importar planilha</button></div><p id="importStatus" class="hint"></p></article><article class="panel"><div class="section-heading"><h2>Veículos cadastrados</h2><span id="fleetTableCount" class="counter">0 registros</span></div><div class="table-wrap"><table><thead><tr><th>Placa</th><th>Marca</th><th>Modelo</th><th>Ano</th><th>Tipo</th><th>Unidade</th><th>Frota</th></tr></thead><tbody id="fleetRows"></tbody></table></div></article></section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="section-heading"><h2>Registrar dano na área selecionada</h2><button id="closeModal" class="icon-button">✕</button></div><label>Área / peça do veículo<select id="damagePart"><option>Para-choque dianteiro</option><option>Para-choque traseiro</option><option>Farol esquerdo</option><option>Farol direito</option><option>Lanterna esquerda</option><option>Lanterna direita</option><option>Para-brisa</option><option>Retrovisor esquerdo</option><option>Retrovisor direito</option><option>Porta dianteira esquerda</option><option>Porta dianteira direita</option><option>Porta traseira esquerda</option><option>Porta traseira direita</option><option>Capô</option><option>Teto</option><option>Para-lama esquerdo</option><option>Para-lama direito</option><option>Tampa traseira</option><option>Vidro traseiro</option><option>Pneu dianteiro esquerdo</option><option>Pneu dianteiro direito</option><option>Pneu traseiro esquerdo</option><option>Pneu traseiro direito</option><option>Tanque de combustível</option><option>Chassi</option><option>Carroceria</option><option>Outra peça</option></select></label><label>Problema<select id="damageProblem"><option>Amassado</option><option>Riscado</option><option>Quebrado</option><option>Trincado</option><option>Peça ausente</option><option>Outro</option></select></label><label>Observações<textarea id="damageNotes" rows="3" placeholder="Descreva a avaria (opcional)"></textarea></label><label class="camera-label">Foto da avaria <input id="damagePhoto" type="file" accept="image/*" capture="environment"></label><div class="modal-actions"><button id="cancelDamage" class="secondary">Cancelar</button><button id="confirmDamage" class="primary">Adicionar registro</button></div></div></div>
+<div id="toast" role="status" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script src="app.js"></script>
+</body></html>
